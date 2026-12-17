@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbería Kumo · Web de demostración</title>
+  <meta name="description" content="Web de demostración para una barbería ficticia: servicios, horario en tiempo real y reserva de citas.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8e9ec'/%3E%3Cpath d='M9 7v18M23 7 10 16l13 9' stroke='%230a0a0b' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__brand"><span>Kumo</span></a>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+    <nav class="nav__menu" id="navMenu" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#horario">Horario</a>
+      <a href="#reservar" class="btn btn--small">Reservar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero__media" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__status"><span class="status" data-estado-corto></span></p>
+        <h1 class="hero__title">Barbería <span class="chrome">Kumo</span></h1>
+        <p class="hero__lead">Fades al detalle, barbas definidas y color sin miedo. Elige servicio, día y hora.</p>
+        <div class="hero__actions">
+          <a href="#reservar" class="btn">Reservar cita</a>
+          <a href="#servicios" class="btn btn--ghost">Ver precios</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Fade</span><span>Barba</span><span>Mechas</span><span>Decoloración</span><span>Servicio VIP</span><span>Corte niño</span>
+        <span>Fade</span><span>Barba</span><span>Mechas</span><span>Decoloración</span><span>Servicio VIP</span><span>Corte niño</span>
+      </div>
+    </div>
+
+    <section class="section" id="servicios">
+      <div class="section__head">
+        <h2>La carta</h2>
+        <p class="section__sub">Precios cerrados. Pagas en el local.</p>
+      </div>
+      <div class="menu">
+        <div class="menu__group reveal">
+          <h3 class="menu__title">Los más pedidos</h3>
+          <ul class="menu__list">
+            <li class="item">
+              <div class="item__main">
+                <h4>Corte (Fade)</h4>
+                <p>Estructura en la zona superior con análisis previo según la forma de tu cabeza, acompañado de un desvanecido.</p>
+              </div>
+              <div class="item__meta"><span class="item__time">30 min</span><span class="item__price">15 €</span></div>
+            </li>
+            <li class="item">
+              <div class="item__main"><h4>Corte + arreglo de barba</h4><p>El combo completo: fade y barba perfilada en una sola cita.</p></div>
+              <div class="item__meta"><span class="item__time">45 min</span><span class="item__price">20 €</span></div>
+            </li>
+            <li class="item">
+              <div class="item__main"><h4>Arreglo de barba</h4><p>Perfilado, rebaje y líneas limpias.</p></div>
+              <div class="item__meta"><span class="item__time">15 min</span><span class="item__price">8 €</span></div>
+            </li>
+            <li class="item">
+              <div class="item__main"><h4>Corte niño</h4><p>Para los más pequeños, con la misma dedicación.</p></div>
+              <div class="item__meta"><span class="item__time">30 min</span><span class="item__price">13 €</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu__group reveal">
+          <h3 class="menu__title">Color</h3>
+          <ul class="menu__list">
+            <li class="item">
+              <div class="item__main"><h4>Mechas</h4><p>Reflejos y contraste para dar movimiento al corte.</p></div>
+              <div class="item__meta"><span class="item__time">1 h</span><span class="item__price">35 €</span></div>
+            </li>
+            <li class="item">
+              <div class="item__main"><h4>Decoloración</h4><p>Platino o rubio total, trabajado con calma para cuidar el pelo.</p></div>
+              <div class="item__meta"><span class="item__time">2 h</span><span class="item__price">70 €</span></div>
+            </li>
+          </ul>
+
+          <article class="vip">
+            <p class="vip__tag">Experiencia</p>
+            <h3>Servicio VIP</h3>
+            <p>Relájate mientras cuidamos tu imagen. Una hora solo para ti.</p>
+            <ul class="vip__list">
+              <li>Corte</li><li>Barba</li><li>Mascarilla</li><li>Exfoliante</li><li>Masaje relajante</li>
+            </ul>
+            <div class="vip__foot">
+              <span class="vip__price">45 €<small> · 1 h</small></span>
+              <a href="#reservar" class="btn btn--small" data-servicio="Servicio VIP">Reservar VIP</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="reservar">
+      <div class="section__head">
+        <h2>Reserva tu cita</h2>
+        <p class="section__sub">Solo verás horas libres dentro del horario. Es una demostración: no se envía ningún dato.</p>
+      </div>
+      <div class="visit">
+        <form class="booking" id="formReserva">
+          <label>Servicio <select name="servicio" required></select></label>
+          <label>Día <input type="date" name="dia" required></label>
+          <fieldset>
+            <legend>Hora</legend>
+            <div class="slots" id="horas"></div>
+          </fieldset>
+          <button class="btn">Confirmar</button>
+          <p class="booking__result" id="resultado" role="status"></p>
+        </form>
+
+        <div class="hours" id="horario">
+          <div class="hours__head"><h3>Horario</h3><span class="pill" data-estado></span></div>
+          <table class="hours__table" id="hours">
+              <tbody></tbody>
+            </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Barbería Kumo es un negocio ficticio. Web de demostración de <a href="https://github.com/Neestor63">Néstor Cabrera</a>.</p>
+  </footer>
+</body>
+</html>
